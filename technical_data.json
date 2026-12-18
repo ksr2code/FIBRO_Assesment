@@ -1,0 +1,411 @@
+{
+  "source_pdf": "product_technical_data_ER15.pdf",
+  "article_number": "4-815-911-0155",
+  "properties": {
+    "division": {
+      "section": "Load Data",
+      "page": 1,
+      "label": "division",
+      "raw_lines": [
+        "2"
+      ],
+      "unit": null,
+      "notes": [],
+      "value": 2
+    },
+    "direction_of_rotation": {
+      "section": "Load Data",
+      "page": 1,
+      "label": "direction of rotation",
+      "raw_lines": [
+        "rechts-links",
+        "CW -CCW"
+      ],
+      "unit": null,
+      "notes": [],
+      "value": "CW - CCW"
+    },
+    "working_position": {
+      "section": "Load Data",
+      "page": 1,
+      "label": "working position",
+      "raw_lines": [
+        "Schaltteller horizontal",
+        "Drehachse vertikal",
+        "table top horizontal",
+        "turning axis vertical"
+      ],
+      "unit": null,
+      "notes": [],
+      "value": "table top horizontal, turning axis vertical"
+    },
+    "height": {
+      "section": "Load Data",
+      "page": 1,
+      "label": "height",
+      "raw_lines": [
+        "220 mm"
+      ],
+      "unit": "mm",
+      "notes": [],
+      "value": 220
+    },
+    "center_hole": {
+      "section": "Load Data",
+      "page": 1,
+      "label": "center hole",
+      "raw_lines": [
+        "Ø 70 mm"
+      ],
+      "unit": "mm",
+      "notes": [],
+      "value": 70
+    },
+    "weight": {
+      "section": "Load Data",
+      "page": 1,
+      "label": "weight",
+      "raw_lines": [
+        "150 kg"
+      ],
+      "unit": "kg",
+      "notes": [
+        "The German label 'Gewicht ca.' indicates approximate weight."
+      ],
+      "approximate": true,
+      "value": 150
+    },
+    "diameter": {
+      "section": "Table top",
+      "page": 1,
+      "label": "diameter",
+      "raw_lines": [
+        "Ø 410 mm"
+      ],
+      "unit": "mm",
+      "notes": [],
+      "value": 410
+    },
+    "boring_pattern": {
+      "section": "Table top",
+      "page": 1,
+      "label": "boring pattern",
+      "raw_lines": [
+        "Standard",
+        "standard"
+      ],
+      "unit": null,
+      "notes": [],
+      "value": "standard"
+    },
+    "runout_of_centre_bore": {
+      "section": "Accuracies",
+      "page": 1,
+      "label": "runout of centre bore",
+      "raw_lines": [
+        "0,03 mm"
+      ],
+      "unit": "mm",
+      "notes": [],
+      "value": 0.03
+    },
+    "runout_of_table_top_face": {
+      "section": "Accuracies",
+      "page": 1,
+      "label": "runout of table top face",
+      "raw_lines": [
+        "0,03 mm"
+      ],
+      "unit": "mm",
+      "notes": [],
+      "value": 0.03
+    },
+    "parallelism_table_top_housing": {
+      "section": "Accuracies",
+      "page": 1,
+      "label": "parallelism table top / housing",
+      "raw_lines": [
+        "0,06 mm"
+      ],
+      "unit": "mm",
+      "notes": [],
+      "value": 0.06
+    },
+    "indexing_accuracy": {
+      "section": "Accuracies",
+      "page": 1,
+      "label": "indexing accuracy in arc sec",
+      "raw_lines": [
+        "± 20 \""
+      ],
+      "unit": "arcsec",
+      "notes": [
+        "Symmetric angular tolerance. The value is its magnitude."
+      ],
+      "tolerance_sign": "±",
+      "value": 20
+    },
+    "indexing_time_ts": {
+      "section": "Indexing time",
+      "page": 1,
+      "label": "indexing time ts",
+      "raw_lines": [
+        "4,08 s"
+      ],
+      "unit": "s",
+      "notes": [],
+      "value": 4.08
+    },
+    "dwell_time_th": {
+      "section": "Indexing time",
+      "page": 1,
+      "label": "dwell time th",
+      "raw_lines": [
+        "0,32 s"
+      ],
+      "unit": "s",
+      "notes": [],
+      "value": 0.32
+    },
+    "rotating_diameter": {
+      "section": "Allowed loading data",
+      "page": 1,
+      "label": "rotating diameter",
+      "raw_lines": [
+        "Ø 2000 mm"
+      ],
+      "unit": "mm",
+      "notes": [],
+      "value": 2000
+    },
+    "mass_moment_of_inertia": {
+      "section": "Allowed loading data",
+      "page": 1,
+      "label": "mass moment of inertia",
+      "raw_lines": [
+        "260 kgm²"
+      ],
+      "unit": "kgm²",
+      "notes": [],
+      "value": 260
+    },
+    "additional_tangential_moment": {
+      "section": "Allowed loading data",
+      "page": 1,
+      "label": "additional tangential moment",
+      "raw_lines": [
+        "0 Nm"
+      ],
+      "unit": "Nm",
+      "notes": [],
+      "value": 0
+    },
+    "drive_arrangement": {
+      "section": "Drive Data",
+      "page": 2,
+      "label": "drive arrangement",
+      "raw_lines": [
+        "142"
+      ],
+      "unit": null,
+      "notes": [],
+      "value": 142
+    },
+    "motor_brand": {
+      "section": "Drive Data",
+      "page": 2,
+      "label": "motor brand",
+      "raw_lines": [
+        "SEW"
+      ],
+      "unit": null,
+      "notes": [],
+      "value": "SEW"
+    },
+    "type_drive_data": {
+      "section": "Drive Data",
+      "page": 2,
+      "label": "type",
+      "raw_lines": [
+        "SA57DRN80MK6BE1",
+        "/HR/IS/TF"
+      ],
+      "unit": null,
+      "notes": [],
+      "value": "SA57DRN80MK6BE1/HR/IS/TF"
+    },
+    "motor_speed": {
+      "section": "Drive Data",
+      "page": 2,
+      "label": "motor speed n1",
+      "raw_lines": [
+        "935 min-1"
+      ],
+      "unit": "min-1",
+      "notes": [],
+      "value": 935
+    },
+    "design": {
+      "section": "Drive Data",
+      "page": 2,
+      "label": "design",
+      "raw_lines": [
+        "M3B-0°"
+      ],
+      "unit": null,
+      "notes": [],
+      "value": "M3B-0°"
+    },
+    "voltage_frequency": {
+      "section": "Drive Data",
+      "page": 2,
+      "label": "voltage, frequency",
+      "raw_lines": [
+        "230/400V 50Hz"
+      ],
+      "unit": null,
+      "notes": [],
+      "components": {
+        "voltage": {
+          "value": [
+            230,
+            400
+          ],
+          "unit": "V"
+        },
+        "frequency": {
+          "value": 50,
+          "unit": "Hz"
+        }
+      },
+      "value": "230/400 V 50 Hz"
+    },
+    "power": {
+      "section": "Drive Data",
+      "page": 2,
+      "label": "power",
+      "raw_lines": [
+        "0,37 kW"
+      ],
+      "unit": "kW",
+      "notes": [],
+      "value": 0.37
+    },
+    "current": {
+      "section": "Drive Data",
+      "page": 2,
+      "label": "current",
+      "raw_lines": [
+        "1,13 A"
+      ],
+      "unit": "A",
+      "notes": [],
+      "value": 1.13
+    },
+    "protection_class": {
+      "section": "Drive Data",
+      "page": 2,
+      "label": "protection class",
+      "raw_lines": [
+        "F / IP54"
+      ],
+      "unit": null,
+      "notes": [],
+      "value": "F / IP54"
+    },
+    "brake_voltage_moment": {
+      "section": "Drive Data",
+      "page": 2,
+      "label": "brake voltage, moment",
+      "raw_lines": [
+        "400VAC 5 Nm"
+      ],
+      "unit": null,
+      "notes": [],
+      "components": {
+        "brake_voltage": {
+          "value": 400,
+          "unit": "VAC"
+        },
+        "brake_moment": {
+          "value": 5,
+          "unit": "Nm"
+        }
+      },
+      "value": "400 VAC 5 Nm"
+    },
+    "type_gearbox": {
+      "section": "Gearbox",
+      "page": 2,
+      "label": "type",
+      "raw_lines": [
+        "Schneckengetriebe",
+        "worm gear unit"
+      ],
+      "unit": null,
+      "notes": [],
+      "value": "worm gear unit"
+    },
+    "gear_reduction": {
+      "section": "Gearbox",
+      "page": 2,
+      "label": "gear reduction",
+      "raw_lines": [
+        "i= 69,39"
+      ],
+      "unit": null,
+      "notes": [],
+      "value": 69.39
+    },
+    "speed_n2": {
+      "section": "Gearbox",
+      "page": 2,
+      "label": "motor speed n2",
+      "raw_lines": [
+        "13"
+      ],
+      "unit": null,
+      "notes": [
+        "No unit printed for n2. The unit of n1 was not assumed."
+      ],
+      "value": 13
+    },
+    "position_switch": {
+      "section": "Sensors",
+      "page": 2,
+      "label": "switch \"motor off\" and",
+      "raw_lines": [
+        "BES M12MI-PSC20B-",
+        "S04G Balluff"
+      ],
+      "unit": null,
+      "notes": [],
+      "value": "BES M12MI-PSC20B-S04G Balluff"
+    },
+    "plug": {
+      "section": "Sensors",
+      "page": 2,
+      "label": "plug",
+      "raw_lines": [
+        "ohne / without"
+      ],
+      "unit": null,
+      "notes": [],
+      "value": "without"
+    },
+    "centring_ring": {
+      "section": "Additional assemblies",
+      "page": 2,
+      "label": "centering ring",
+      "raw_lines": [
+        "Ø 170 k6"
+      ],
+      "unit": null,
+      "notes": [
+        "Diameter with tolerance class k6. No unit printed."
+      ],
+      "tolerance_class": "k6",
+      "value": 170
+    }
+  }
+}
