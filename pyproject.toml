@@ -5,6 +5,7 @@ description = "FIBRO Digital Twin Challenge: product data as an Asset Administra
 requires-python = ">=3.12"
 dependencies = [
     "basyx-python-sdk==2.2.0",
+    "pymupdf>=2.3",
 ]
 
 [dependency-groups]
@@ -13,5 +14,5 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "test_er15.py"]
 pythonpath = ["."]
