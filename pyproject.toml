@@ -1,0 +1,18 @@
+[project]
+name = "fibrort-aas-pipeline"
+version = "0.1.0"
+description = "FIBRO Digital Twin Challenge: product data as an Asset Administration Shell, packaged as AASX"
+requires-python = ">=3.12"
+dependencies = [
+    "basyx-python-sdk==2.2.0",
+    "pymupdf>=2.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "test_er15.py"]
+pythonpath = ["."]
