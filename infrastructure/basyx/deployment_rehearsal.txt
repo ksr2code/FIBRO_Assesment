@@ -31,3 +31,11 @@ Submodel reference: urn:fibro:aas:4-815-911-0155:0/submodels/technical_data/0
 Exit code: 0
 
 Conclusion: the REST upload flow works against the pinned BaSyx Java V2 stack. Replace the temporary package with the final handover package and repeat the same command before final verification.
+
+Final Phase 7 redeployment:
+Date: 2026-12-18
+Package: output/product.aasx
+Upload result: HTTP 200, body true
+PDF-backed property: diameter = 410 mm
+Live result: HTTP 200, diameter = 410, unit = mm
+Result: PASS

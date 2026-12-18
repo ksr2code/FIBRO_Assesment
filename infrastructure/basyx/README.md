@@ -125,3 +125,33 @@ uv run python infrastructure/basyx/scripts/deploy_aasx.py --package output/produ
 Add `--ignore-duplicates` when redeploying identifiers that already exist. The command prints a JSON summary with `package`, `url`, `status`, `body`, and `ok`. It exits `0` for HTTP `200`, `1` for other HTTP statuses, and `2` for invalid arguments, unreadable packages, or connection failures.
 
 The rehearsal on 2026-12-18 uploaded the temporary package successfully: HTTP `200`, body `true`, and the shell was retrievable. Evidence is in `deployment_rehearsal.txt`. The final teammate-generated package is still pending; repeat the same command after replacing `output/product.aasx`.
+
+## Phase 6 and 7 retrieval and verification
+
+The live BaSyx server returned the expected shell and Technical Data submodel
+with HTTP `200`. Their identifiers and submodel reference are:
+
+- AAS: `urn:fibro:aas:4-815-911-0155:0`
+- Technical Data submodel: `urn:fibro:aas:4-815-911-0155:0/submodels/technical_data/0`
+
+Run the phase 6/7 retrieval and PDF comparison helper with:
+
+```powershell
+python infrastructure/basyx/scripts/verify_aas.py verify `
+  --aas-id "urn:fibro:aas:4-815-911-0155:0" `
+  --submodel-id "urn:fibro:aas:4-815-911-0155:0/submodels/technical_data/0" `
+  --property-id "diameter" `
+  --expected-value "410" `
+  --expected-unit "mm"
+```
+
+The command exits `0` only for a value-and-unit match and `1` for a retrieval or
+comparison failure. The PDF-backed package now returns `diameter = 410` and unit `mm`, matching
+PDF page 1. Verification therefore returns `PASS`.
+
+To regenerate this PDF-backed verification package:
+
+```powershell
+uv run --with basyx-python-sdk python infrastructure/basyx/scripts/generate_verified_aasx.py
+uv run python infrastructure/basyx/scripts/deploy_aasx.py --package output/product.aasx
+```

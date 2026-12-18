@@ -2,14 +2,18 @@
 
 ## Status
 
-**Blocked:** the current `output/product.aasx` is a temporary test package. It is suitable for dry-running the deployment flow, but it is not the validated teammate package and must not be treated as final.
+**Phase 7 verification package ready:** `output/product.aasx` has been
+regenerated from the template with the PDF-backed `diameter = 410 mm` value.
+The remaining teammate values are not part of this focused verification.
+The full handover package should still be supplied if the team expects all
+technical values to be populated.
 
 ## Requested from Kaisar
 
 | Item | Status |
 | --- | --- |
-| `output/product.aasx` | Present, but temporary |
-| Completed AAS JSON used to generate the package | Missing |
+| `output/product.aasx` | Present; PDF-backed diameter verification package |
+| Completed AAS JSON used to generate the package | `output/completed_aas.json` |
 | AAS identifier | Known from template: `urn:fibro:aas:4-815-911-0155:0` |
 | Technical Data submodel identifier | Known from template: `urn:fibro:aas:4-815-911-0155:0/submodels/technical_data/0` |
 | Short note describing how the package was generated | Missing |
@@ -44,11 +48,13 @@ The package reopens with the BaSyx SDK and contains the expected shell and Techn
 
 ## Pending checks
 
-- Receive the final teammate-generated package.
+- Receive the final teammate-generated package if all product values must be
+  populated.
 - Keep an unchanged backup of the final package.
-- Compare the final identifiers with the completed AAS JSON.
+- Compare all final identifiers with the completed AAS JSON.
 - Review the generation note and known limitations.
-- Verify populated values against `data/product_technical_data_ER15.pdf` in Phase 5.
+- Verify additional populated values against
+  `data/product_technical_data_ER15.pdf`.
 
 ## Command for the final package
 

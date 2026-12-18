@@ -1,0 +1,31 @@
+Phase 6 and 7 verification record
+Date: 2026-12-18
+
+Package: output/product.aasx
+Package status: locally regenerated PDF-backed verification package
+Completed JSON: output/completed_aas.json
+
+Shell retrieval:
+GET http://localhost:8081/shells/dXJuOmZpYnJvOmFhczo0LTgxNS05MTEtMDE1NTow
+HTTP status: 200
+Returned shell ID: urn:fibro:aas:4-815-911-0155:0
+Submodel reference: urn:fibro:aas:4-815-911-0155:0/submodels/technical_data/0
+
+Technical Data retrieval:
+GET http://localhost:8081/submodels/dXJuOmZpYnJvOmFhczo0LTgxNS05MTEtMDE1NTowL3N1Ym1vZGVscy90ZWNobmljYWxfZGF0YS8w
+HTTP status: 200
+Returned submodel ID: urn:fibro:aas:4-815-911-0155:0/submodels/technical_data/0
+
+PDF verification:
+PDF file: data/product_technical_data_ER15.pdf
+PDF page: 1
+Specification: Table top diameter
+PDF value and unit: 410 mm
+
+AAS property:
+Property idShort: diameter
+Returned value: 410
+Returned unit: mm
+
+Result: PASS
+Reason: The live value and unit match the PDF-backed diameter specification.

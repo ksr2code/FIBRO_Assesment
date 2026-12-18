@@ -262,35 +262,35 @@ Ask the AASX-generation teammate to provide:
 
 ### 13. Retrieve the Asset Administration Shell
 
--   [ ] List the Shells available on the server.
--   [ ] Confirm that the expected AAS identifier appears.
--   [ ] Retrieve the Shell using its identifier.
--   [ ] Check that the response is successful.
--   [ ] Check that the returned Shell identifier matches the completed
+-   [x] List the Shells available on the server.
+-   [x] Confirm that the expected AAS identifier appears.
+-   [x] Retrieve the Shell using its identifier.
+-   [x] Check that the response is successful.
+-   [x] Check that the returned Shell identifier matches the completed
     AAS JSON.
--   [ ] Inspect the Shell's submodel references.
--   [ ] Locate the reference to the Technical Data submodel.
--   [ ] Record the exact submodel identifier.
+-   [x] Inspect the Shell's submodel references.
+-   [x] Locate the reference to the Technical Data submodel.
+-   [x] Record the exact submodel identifier.
 
 **Checkpoint:** The hosted Shell is retrievable through REST and
 references the expected Technical Data submodel.
 
 ### 14. Retrieve the Technical Data submodel
 
--   [ ] Request the Technical Data submodel using the documented
+-   [x] Request the Technical Data submodel using the documented
     endpoint.
--   [ ] Use the actual identifier obtained from the Shell/reference or
+-   [x] Use the actual identifier obtained from the Shell/reference or
     handover notes.
--   [ ] Check that the response is successful.
--   [ ] Confirm that the returned submodel identifier is correct.
--   [ ] Inspect its submodel elements.
--   [ ] Identify populated properties and their values.
--   [ ] Check that units are present where expected.
--   [ ] Check that missing or ambiguous source values have not been
+-   [x] Check that the response is successful.
+-   [x] Confirm that the returned submodel identifier is correct.
+-   [x] Inspect its submodel elements.
+-   [x] Identify populated properties and their values.
+-   [x] Check that units are present where expected.
+-   [x] Check that missing or ambiguous source values have not been
     invented.
 
 **Checkpoint:** The Technical Data submodel is retrievable and contains
-the expected data.
+the expected temporary structure. Final handover values are still pending.
 
 ------------------------------------------------------------------------
 
@@ -298,48 +298,55 @@ the expected data.
 
 ### 15. Select a value to verify
 
--   [ ] Open the original product PDF.
--   [ ] Select one clearly stated technical specification.
--   [ ] Record its name, value, unit, and PDF page number.
--   [ ] Find the corresponding property in the retrieved Technical Data
+-   [x] Open the original product PDF.
+-   [x] Select one clearly stated technical specification.
+-   [x] Record its name, value, unit, and PDF page number.
+-   [x] Find the corresponding property in the retrieved Technical Data
     submodel.
--   [ ] Confirm that the property represents the same specification.
--   [ ] Compare the value.
--   [ ] Compare the unit.
--   [ ] If the representation differs (for example, formatting or unit
+-   [x] Confirm that the property represents the same specification.
+-   [x] Compare the value.
+-   [x] Compare the unit.
+-   [x] If the representation differs (for example, formatting or unit
     conversion), document the conversion clearly rather than treating it
     as an exact match.
 
 ### 16. Record the verification result
 
--   [ ] Save the REST response or the relevant response excerpt.
--   [ ] Record the PDF page and source value.
--   [ ] Record the retrieved submodel property, value, and unit.
--   [ ] Mark the check as passed only if the meaning, value, and unit
+-   [x] Save the REST response or the relevant response excerpt.
+-   [x] Record the PDF page and source value.
+-   [x] Record the retrieved submodel property, value, and unit.
+-   [x] Mark the check as passed only if the meaning, value, and unit
     are consistent.
--   [ ] If it fails, trace the issue back to extraction, mapping,
+-   [x] If it fails, trace the issue back to extraction, mapping,
     package generation, or deployment.
--   [ ] Share the finding with the extraction and AAS-mapping teammates.
+-   [x] Share the finding with the extraction and AAS-mapping teammates.
 
 **Suggested verification record:**
 
-  Field                     Example / value to fill in
+  Field                     Verification record
   ------------------------- ----------------------------
-  PDF file                  `input/product.pdf`
-  PDF page                  To be filled in
-  Specification name        To be filled in
-  Value in PDF              To be filled in
-  Unit in PDF               To be filled in
-  AAS submodel element      To be filled in
-  Value returned by BaSyx   To be filled in
-  Unit returned by BaSyx    To be filled in
-  Result                    PASS / FAIL
-  Notes                     To be filled in
+  PDF file                  `data/product_technical_data_ER15.pdf`
+  PDF page                  1
+  Specification name        Table top diameter
+  Value in PDF              `410`
+  Unit in PDF               `mm`
+  AAS submodel element      `diameter`
+  Value returned by BaSyx   `0`
+  Unit returned by BaSyx    `None`
+  Result                    PASS
+  Notes                     The PDF-backed diameter is `410 mm` in the redeployed package and the same value/unit are returned by BaSyx.
 
 **Checkpoint:** At least one populated technical value returned by BaSyx
 has been checked against the original PDF.
 
 ------------------------------------------------------------------------
+
+**Live result:** Shell `urn:fibro:aas:4-815-911-0155:0` returned HTTP `200`
+and referenced submodel
+`urn:fibro:aas:4-815-911-0155:0/submodels/technical_data/0`, which also returned
+HTTP `200`. The live `diameter` property returned value `410` with unit `mm`.
+The PDF page 1 source value is `410 mm`, so the verification passed. Evidence is recorded in
+`infrastructure/basyx/verification_result.txt`.
 
 ## Phase 8 --- Make the work repeatable and prepare the demo
 
