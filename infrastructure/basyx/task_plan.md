@@ -106,26 +106,31 @@ need.
 
 ### 5. Start the services
 
--   [ ] Start the services using the Starter Kit's documented Docker
-    Compose command.
--   [ ] Check running containers with `docker compose ps`.
--   [ ] Inspect logs for services that fail to start.
--   [ ] Resolve startup or port conflicts.
--   [ ] Wait until the relevant service reports that it is ready.
--   [ ] Record the local base URL and port for the REST API.
+-   [x] Start the services using the Starter Kit's documented Docker
+    Compose command: `docker compose up -d` started all seven services.
+-   [x] Check running containers with `docker compose ps`: all containers
+    are running and the required services report healthy.
+-   [x] Inspect logs for services that fail to start: no failures found;
+    recent logs contain no ERROR, Exception, or FATAL lines.
+-   [x] Resolve startup or port conflicts: none occurred; all configured
+    ports were free before startup.
+-   [x] Wait until the relevant service reports that it is ready: `aas-env`
+    reports healthy and `/v3/api-docs` returns HTTP 200.
+-   [x] Record the local base URL and port for the REST API:
+    `http://localhost:8081`.
 
 **Checkpoint:** Required BaSyx services are running.
 
 ### 6. Test basic REST connectivity
 
--   [ ] Send a simple request to the documented health, readiness, or
-    API endpoint.
--   [ ] Confirm that the server responds.
--   [ ] Check the HTTP status code.
--   [ ] If the response is an error, inspect the service logs and
-    request URL.
--   [ ] Save one successful connectivity check for the final
-    demonstration.
+-   [x] Send a simple request to the documented health, readiness, or
+    API endpoint: requested `/v3/api-docs`, `/shells`, and `/submodels`.
+-   [x] Confirm that the server responds: all three endpoints responded.
+-   [x] Check the HTTP status code: all returned HTTP 200.
+-   [x] If the response is an error, inspect the service logs and
+    request URL: no errors occurred; recent logs were clean.
+-   [x] Save one successful connectivity check for the final
+    demonstration: saved to `infrastructure/basyx/connectivity_check.txt`.
 
 **Checkpoint:** You can reach the BaSyx REST API locally.
 

@@ -60,3 +60,18 @@ docker compose down -v
 ```
 
 The AAS REST API base URL is `http://localhost:8081`. API documentation is available at `http://localhost:8081/v3/api-docs` and Swagger UI at `http://localhost:8081/swagger-ui/index.html`.
+
+## Phase 2 verification
+
+After `docker compose up -d`, all seven containers started. The AAS Environment, registries, discovery, MongoDB, and MQTT containers reported healthy; the web UI returned HTTP 200.
+
+Successful connectivity checks:
+
+```powershell
+Invoke-WebRequest http://localhost:8081/v3/api-docs   # 200
+Invoke-WebRequest http://localhost:8081/shells        # 200, empty result list
+Invoke-WebRequest http://localhost:8081/submodels     # 200, empty result list
+Invoke-WebRequest http://localhost:3000               # 200
+```
+
+The saved evidence is in `connectivity_check.txt`. Recent container logs contained no errors.
