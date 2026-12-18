@@ -75,3 +75,23 @@ Invoke-WebRequest http://localhost:3000               # 200
 ```
 
 The saved evidence is in `connectivity_check.txt`. Recent container logs contained no errors.
+
+## Phase 3 REST helpers
+
+`rest_api_notes.md` records the BaSyx REST endpoints, identifier encoding, and expected status codes. `scripts/verify_aas.py` is a standard-library CLI that builds encoded paths and sends the requests:
+
+```powershell
+python infrastructure/basyx/scripts/verify_aas.py connect
+python infrastructure/basyx/scripts/verify_aas.py shells
+python infrastructure/basyx/scripts/verify_aas.py submodel-refs --aas-id "<AAS_ID>"
+python infrastructure/basyx/scripts/verify_aas.py shell --aas-id "<AAS_ID>"
+python infrastructure/basyx/scripts/verify_aas.py submodel --submodel-id "<SUBMODEL_ID>"
+```
+
+`--base-url` is a top-level option and must appear before the command, for example `python infrastructure/basyx/scripts/verify_aas.py --base-url "http://host:8081" shells`.
+
+A `404` is expected until the AASX package is deployed in Phase 4. A `400` means the identifier was not Base64URL encoded. The script exits `0` for `200`, `1` for other HTTP statuses, and `2` for invalid arguments or connection failures. The helper tests run with:
+
+```powershell
+uv run --with pytest pytest tests/test_verify_aas.py
+```

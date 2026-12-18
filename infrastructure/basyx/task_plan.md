@@ -140,29 +140,42 @@ need.
 
 ### 7. Explore the AAS REST endpoints
 
--   [ ] Read the API documentation for your running BaSyx version.
--   [ ] Find the endpoint to list or retrieve Asset Administration
-    Shells.
--   [ ] Find the endpoint to retrieve a Shell by its identifier.
--   [ ] Find how the API represents or encodes AAS identifiers in URLs.
--   [ ] Find how to retrieve a Submodel by its identifier.
--   [ ] Find how to retrieve a Submodel through a Shell's reference, if
-    supported.
--   [ ] Confirm the expected response format (for example, JSON).
--   [ ] Note the exact request method, URL, headers, and expected status
-    code for each operation.
+-   [x] Read the API documentation for your running BaSyx version:
+    `GET http://localhost:8081/v3/api-docs` returned HTTP 200.
+-   [x] Find the endpoint to list or retrieve Asset Administration
+    Shells: `GET /shells` and `GET /shells/{aasIdentifier}`.
+-   [x] Find the endpoint to retrieve a Shell by its identifier:
+    `GET /shells/{aasIdentifier}`.
+-   [x] Find how the API represents or encodes AAS identifiers in URLs:
+    Base64URL encoding was verified; raw URNs return 400 and encoded
+    identifiers return 404 before deployment.
+-   [x] Find how to retrieve a Submodel by its identifier:
+    `GET /submodels/{submodelIdentifier}`.
+-   [x] Find how to retrieve a Submodel through a Shell's reference, if
+    supported: list `GET /shells/{aasIdentifier}/submodel-refs`, then use
+    the returned identifier with `GET /submodels/{submodelIdentifier}`.
+-   [x] Confirm the expected response format (for example, JSON):
+    responses use `application/json`.
+-   [x] Note the exact request method, URL, headers, and expected status
+    code for each operation: documented in `rest_api_notes.md`.
 
 ### 8. Prepare reusable request commands
 
--   [ ] Create a notes file or script for the REST requests.
--   [ ] Prepare a request to check server connectivity.
--   [ ] Prepare a request to list available Shells.
--   [ ] Prepare a request to retrieve one Shell by identifier.
--   [ ] Prepare a request to retrieve one Submodel by identifier.
--   [ ] Use placeholders until you know the actual identifiers from the
-    generated AAS.
--   [ ] Avoid hardcoding identifiers before checking the actual AASX
-    content.
+-   [x] Create a notes file or script for the REST requests: added
+    `rest_api_notes.md` and `scripts/verify_aas.py`.
+-   [x] Prepare a request to check server connectivity: `connect` command,
+    verified HTTP 200.
+-   [x] Prepare a request to list available Shells: `shells` command,
+    verified HTTP 200.
+-   [x] Prepare a request to retrieve one Shell by identifier: `shell`
+    command, verified encoded path returns HTTP 404 before deployment.
+-   [x] Prepare a request to retrieve one Submodel by identifier:
+    `submodel` command, verified encoded path returns HTTP 404 before
+    deployment.
+-   [x] Use placeholders until you know the actual identifiers from the
+    generated AAS: identifiers are CLI arguments in all examples.
+-   [x] Avoid hardcoding identifiers before checking the actual AASX
+    content: no real identifiers are hardcoded in the script.
 
 **Checkpoint:** You can make the required REST requests and know how to
 obtain the real identifiers.
