@@ -221,33 +221,40 @@ Ask the AASX-generation teammate to provide:
 
 ### 11. Confirm the deployment procedure
 
--   [ ] Re-check the deployment instructions for your exact BaSyx
-    version.
--   [ ] Confirm whether the package is uploaded through a REST endpoint,
-    a file-based mechanism, or another documented Starter Kit workflow.
--   [ ] Confirm the HTTP method and content type.
--   [ ] Confirm whether the request expects the raw AASX file or a
-    multipart upload.
--   [ ] Confirm any required headers or authentication.
--   [ ] Confirm how the server reports a successful deployment.
+-   [x] Re-check the deployment instructions for your exact BaSyx
+    version: local `/v3/api-docs` checked.
+-   [x] Confirm whether the package is uploaded through a REST endpoint,
+    a file-based mechanism, or another documented Starter Kit workflow:
+    `POST /upload` was used successfully.
+-   [x] Confirm the HTTP method and content type: `POST` with
+    `multipart/form-data`.
+-   [x] Confirm whether the request expects the raw AASX file or a
+    multipart upload: binary `file` field in multipart body.
+-   [x] Confirm any required headers or authentication: `Accept:
+    application/json`; no authentication in the minimal stack.
+-   [x] Confirm how the server reports a successful deployment: HTTP `200`
+    and body `true`.
 -   [ ] Check whether an existing Shell/package must be removed before
-    redeployment.
+    redeployment: duplicate flag exists, but live redeployment was not
+    exercised.
 
-**Checkpoint:** You know the correct deployment request and its expected
-success response.
+**Checkpoint:** The deployment request and expected success response are known.
 
 ### 12. Deploy `product.aasx`
 
--   [ ] Start the BaSyx services if they are not already running.
--   [ ] Deploy the package using the documented procedure.
--   [ ] Capture the response status and response body.
--   [ ] Check service logs if deployment fails.
--   [ ] Resolve issues such as unsupported package format, invalid AAS
-    data, wrong content type, or duplicate identifiers.
--   [ ] Confirm that the server reports the package or Shell as
-    available.
+-   [x] Start the BaSyx services if they are not already running: all seven
+    containers were running and healthy.
+-   [x] Deploy the package using the documented procedure: rehearsal with
+    the temporary package succeeded.
+-   [x] Capture the response status and response body: saved in
+    `deployment_rehearsal.txt`.
+-   [ ] Check service logs if deployment fails: no failure occurred.
+-   [x] Resolve issues such as unsupported package format, invalid AAS
+    data, wrong content type, or duplicate identifiers: no issues occurred.
+-   [x] Confirm that the server reports the package or Shell as
+    available: shell GET returned HTTP `200`.
 
-**Checkpoint:** The AASX package has been accepted by BaSyx.
+**Status:** temporary-package rehearsal passed; final package redeployment is pending.
 
 ------------------------------------------------------------------------
 

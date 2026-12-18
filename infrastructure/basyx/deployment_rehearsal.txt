@@ -1,0 +1,33 @@
+BaSyx AASX deployment rehearsal
+Date: 2026-12-18
+
+IMPORTANT: the uploaded package was the temporary test package at output/product.aasx,
+not the final teammate-generated package. Final redeployment is still pending.
+
+Services:
+docker compose -f infrastructure/basyx/docker-compose.yml --env-file infrastructure/basyx/.env ps
+All seven containers were running; basyx-aas-env was healthy.
+
+Upload command:
+uv run python infrastructure/basyx/scripts/deploy_aasx.py --package output/product.aasx
+
+Upload result:
+{
+  "body": "true",
+  "ok": true,
+  "package": "output\\product.aasx",
+  "status": 200,
+  "url": "http://localhost:8081/upload"
+}
+Exit code: 0
+
+Shell verification command:
+python infrastructure/basyx/scripts/verify_aas.py shell --aas-id "urn:fibro:aas:4-815-911-0155:0"
+
+Shell verification result:
+GET http://localhost:8081/shells/dXJuOmZpYnJvOmFhczo0LTgxNS05MTEtMDE1NTow -> 200
+Shell ID: urn:fibro:aas:4-815-911-0155:0
+Submodel reference: urn:fibro:aas:4-815-911-0155:0/submodels/technical_data/0
+Exit code: 0
+
+Conclusion: the REST upload flow works against the pinned BaSyx Java V2 stack. Replace the temporary package with the final handover package and repeat the same command before final verification.

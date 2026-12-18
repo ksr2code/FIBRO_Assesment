@@ -62,8 +62,20 @@ The specific endpoint
 `DELETE /shells/{aasIdentifier}/submodel-refs/{submodelIdentifier}` supports
 `DELETE` only.
 
-The `/upload` endpoint exists, but its exact multipart form details are
-deferred to Phase 4 when the real AASX package is available.
+## Upload endpoint
+
+`POST /upload` accepts `multipart/form-data` with the AASX file in the binary
+`file` field. Send `Accept: application/json`; no authentication is required
+in the minimal stack. A successful upload returns HTTP `200` with body `true`.
+Use `?ignore-duplicates=true` when redeploying identifiers that already exist.
+
+The local OpenAPI lists the request body as `application/json` with a binary
+`file` property, but the live rehearsal succeeded with a multipart request.
+
+```powershell
+uv run python infrastructure/basyx/scripts/deploy_aasx.py --package output/product.aasx
+uv run python infrastructure/basyx/scripts/deploy_aasx.py --package output/product.aasx --ignore-duplicates
+```
 
 ## Reusable commands
 

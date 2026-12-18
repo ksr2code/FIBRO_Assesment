@@ -113,3 +113,15 @@ The command prints JSON and exits `0` only when every check passes. The full tes
 ```powershell
 uv run --with pytest --with basyx-python-sdk pytest -q
 ```
+
+## Phase 5 deployment
+
+`scripts/deploy_aasx.py` uploads an AASX package to `POST /upload`:
+
+```powershell
+uv run python infrastructure/basyx/scripts/deploy_aasx.py --package output/product.aasx
+```
+
+Add `--ignore-duplicates` when redeploying identifiers that already exist. The command prints a JSON summary with `package`, `url`, `status`, `body`, and `ok`. It exits `0` for HTTP `200`, `1` for other HTTP statuses, and `2` for invalid arguments, unreadable packages, or connection failures.
+
+The rehearsal on 2026-12-18 uploaded the temporary package successfully: HTTP `200`, body `true`, and the shell was retrievable. Evidence is in `deployment_rehearsal.txt`. The final teammate-generated package is still pending; repeat the same command after replacing `output/product.aasx`.

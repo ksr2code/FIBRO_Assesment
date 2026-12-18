@@ -11,6 +11,7 @@ from zipfile import BadZipFile, ZipFile
 
 from basyx.aas.adapter.aasx import AASXReader, DictSupplementaryFileContainer
 from basyx.aas.model import AssetAdministrationShell, Submodel
+from basyx.aas.model.base import AASConstraintViolation
 from basyx.aas.model.provider import DictIdentifiableStore
 
 CHUNK_SIZE = 1024 * 1024
@@ -30,7 +31,7 @@ def zip_is_valid(path: Path) -> bool:
     try:
         with ZipFile(path) as archive:
             return archive.testzip() is None
-    except (BadZipFile, OSError):
+    except (BadZipFile, NotImplementedError, OSError, RuntimeError):
         return False
 
 
@@ -95,7 +96,15 @@ def inspect_package(
 
     try:
         shell_ids, submodel_ids = read_identifiers(package)
-    except (BadZipFile, KeyError, OSError, ParseError, TypeError, ValueError) as error:
+    except (
+        AASConstraintViolation,
+        BadZipFile,
+        KeyError,
+        OSError,
+        ParseError,
+        TypeError,
+        ValueError,
+    ) as error:
         summary["errors"].append(f"could not reopen AASX: {error}")
         return summary
 
