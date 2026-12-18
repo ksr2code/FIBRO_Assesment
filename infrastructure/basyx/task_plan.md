@@ -186,30 +186,34 @@ obtain the real identifiers.
 
 ### 9. Coordinate the handover
 
-Ask the AASX-generation teammate to provide: - \[ \]
-`output/product.aasx`. - \[ \] The completed AAS JSON used to generate
-the package. - \[ \] The AAS identifier. - \[ \] The Technical Data
-submodel identifier. - \[ \] A short note describing how the package was
-generated. - \[ \] Any known limitations or missing values.
+Ask the AASX-generation teammate to provide:
 
-**Checkpoint:** You have the package and the identifiers needed for
-verification.
+-   [ ] `output/product.aasx`.
+-   [ ] The completed AAS JSON used to generate the package.
+-   [ ] The AAS identifier.
+-   [ ] The Technical Data submodel identifier.
+-   [ ] A short note describing how the package was generated.
+-   [ ] Any known limitations or missing values.
+
+**Status:** the current package is temporary. The handover request and missing items are recorded in `infrastructure/basyx/handover_checklist.md`.
+
+**Checkpoint:** Pending the final package and handover details.
 
 ### 10. Check the package before deployment
 
--   [ ] Confirm `output/product.aasx` exists.
--   [ ] Confirm the file is not empty.
--   [ ] Record its file size.
+-   [x] Confirm `output/product.aasx` exists.
+-   [x] Confirm the file is not empty.
+-   [x] Record its file size: 3570 bytes; SHA-256 also recorded in
+    `handover_checklist.md`.
 -   [ ] Keep an unchanged copy of the received package for
     troubleshooting.
--   [ ] If possible, inspect the package using the team's chosen AASX
-    validation method.
--   [ ] Confirm that it is expected to contain the Asset Administration
-    Shell and Technical Data submodel.
+-   [x] If possible, inspect the package using the team's chosen AASX
+    validation method: ZIP integrity check and BaSyx SDK reopen passed.
+-   [x] Confirm that it is expected to contain the Asset Administration
+    Shell and Technical Data submodel: both template IDs are present.
 -   [ ] Compare the supplied identifiers with the completed AAS JSON.
 
-**Checkpoint:** The package is available and its expected contents are
-understood.
+**Checkpoint:** the temporary package passed structural preflight; final handover and value verification remain pending.
 
 ------------------------------------------------------------------------
 

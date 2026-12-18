@@ -95,3 +95,21 @@ A `404` is expected until the AASX package is deployed in Phase 4. A `400` means
 ```powershell
 uv run --with pytest pytest tests/test_verify_aas.py
 ```
+
+## Phase 4 AASX preflight
+
+`handover_checklist.md` records what is still required from the AASX-generation teammate. The current `output/product.aasx` is temporary, so it can be inspected but must not be treated as final. `scripts/inspect_aasx.py` checks file existence, size, SHA-256, ZIP integrity, SDK reopen, shell/submodel IDs, and an optional unchanged backup:
+
+```powershell
+uv run --with basyx-python-sdk python infrastructure/basyx/scripts/inspect_aasx.py `
+  --package output/product.aasx `
+  --expected-aas-id "<AAS_ID>" `
+  --expected-submodel-id "<SUBMODEL_ID>" `
+  --backup output/product.aasx.received
+```
+
+The command prints JSON and exits `0` only when every check passes. The full test suite requires both `pytest` and the BaSyx SDK:
+
+```powershell
+uv run --with pytest --with basyx-python-sdk pytest -q
+```
