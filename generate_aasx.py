@@ -15,7 +15,7 @@ import json
 import os
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 
 from basyx.aas import model
 from basyx.aas.adapter import aasx
@@ -105,28 +105,46 @@ def compare_references(expected: list[dict[str, Any]], actual: list[Any],
                                    f"input has '{key_json.get('value')}'")
 
 
-def compare_property(element_json: dict[str, Any], property_: model.Property,
-                     path: str, differences: list[str]) -> None:
-    """Compare a packaged Property's valueType and value against the input.
+def compare_value(json_object: dict[str, Any], aas_object: Any,
+                  label: str, differences: list[str]) -> None:
+    """Compare a valueType/value pair (Property or Qualifier) with the input.
 
     Values are compared as parsed datatypes, so equivalent lexical forms
     ('1.50' and 1.5, '007' and 7) match.
     """
     expected_type = model.datatypes.XSD_TYPE_CLASSES.get(
-        element_json.get("valueType"))
-    if expected_type is not property_.value_type:
+        json_object.get("valueType"))
+    if expected_type is not aas_object.value_type:
         actual_name = model.datatypes.XSD_TYPE_NAMES.get(
-            property_.value_type, str(property_.value_type))
-        differences.append(f"{path}: valueType is {actual_name}, "
-                           f"input has '{element_json.get('valueType')}'")
+            aas_object.value_type, str(aas_object.value_type))
+        differences.append(f"{label}: valueType is {actual_name}, "
+                           f"input has '{json_object.get('valueType')}'")
         return
     expected_value = None
-    if element_json.get("value") is not None:
-        expected_value = model.datatypes.from_xsd(element_json["value"],
+    if json_object.get("value") is not None:
+        expected_value = model.datatypes.from_xsd(json_object["value"],
                                                   expected_type)
-    if expected_value != property_.value:
-        differences.append(f"{path}: value is {property_.value!r}, "
-                           f"input has {element_json.get('value')!r}")
+    if expected_value != aas_object.value:
+        differences.append(f"{label}: value is {aas_object.value!r}, "
+                           f"input has {json_object.get('value')!r}")
+
+
+def compare_qualifiers(expected: list[dict[str, Any]],
+                       actual: Iterable[model.Qualifier],
+                       path: str, differences: list[str]) -> None:
+    """Compare qualifiers independent of order, sorted by qualifier type."""
+    expected_sorted = sorted(expected, key=lambda q: q.get("type", ""))
+    actual_sorted = sorted(actual, key=lambda qualifier: qualifier.type)
+    if len(expected_sorted) != len(actual_sorted):
+        differences.append(f"{path}: input has {len(expected_sorted)} "
+                           f"qualifier(s), package has {len(actual_sorted)}")
+    for qualifier_json, qualifier in zip(expected_sorted, actual_sorted):
+        label = f"{path}/qualifier {qualifier_json.get('type')}"
+        if qualifier.type != qualifier_json.get("type"):
+            differences.append(f"{label}: qualifier type is {qualifier.type}, "
+                               f"input has '{qualifier_json.get('type')}'")
+            continue
+        compare_value(qualifier_json, qualifier, label, differences)
 
 
 def compare_elements(expected: list[dict[str, Any]], actual: list[Any],
@@ -147,9 +165,11 @@ def compare_elements(expected: list[dict[str, Any]], actual: list[Any],
         if "idShort" in element_json and element.id_short != element_json["idShort"]:
             differences.append(f"{element_path}: idShort is '{element.id_short}', "
                                f"input has '{element_json['idShort']}'")
+        compare_qualifiers(element_json.get("qualifiers", []),
+                           element.qualifier, element_path, differences)
         if element_json.get("modelType") == "Property":
             counts["properties"] += 1
-            compare_property(element_json, element, element_path, differences)
+            compare_value(element_json, element, element_path, differences)
         elif isinstance(element, (model.SubmodelElementCollection,
                                  model.SubmodelElementList)):
             compare_elements(element_json.get("value", []),
