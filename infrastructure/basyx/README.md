@@ -12,3 +12,51 @@
   - Technical Data submodel ID: `urn:fibro:aas:4-815-911-0155:0/submodels/technical_data/0`
 
 Replace `output/product.aasx` with the real teammate-generated package before final verification.
+
+## Phase 2 setup
+
+The local stack is based on the Eclipse BaSyx Java V2 `BaSyxMinimal` example. Image tags are pinned so the environment is repeatable:
+
+- `eclipsebasyx/aas-environment:2.0.0-milestone-17`
+- `eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-17`
+- `eclipsebasyx/submodel-registry-log-mongodb:2.0.0-milestone-17`
+- `eclipsebasyx/aas-discovery:2.0.0-milestone-17`
+- `eclipsebasyx/aas-gui:24d65e89`
+- `mongo:8.2.12`
+- `eclipse-mosquitto:2.0.15`
+
+Configuration files live in `config/`. The `aas/` directory is intentionally empty because deployment is performed through the REST upload endpoint.
+
+Local ports:
+
+| Service | Port |
+| --- | --- |
+| AAS Environment REST API | `8081` |
+| AAS Registry | `8082` |
+| Submodel Registry | `8083` |
+| AAS Discovery | `8084` |
+| Web UI | `3000` |
+| MQTT | `1884` |
+
+The MongoDB username and password come from `infrastructure/basyx/.env` via `MONGO_INITDB_ROOT_USERNAME` and `MONGO_INITDB_ROOT_PASSWORD`. The real `.env` is gitignored; copy `.env.example` and replace the placeholder values if you need to recreate it. Do not commit the real `.env`.
+
+Start from this directory:
+
+```powershell
+docker compose up -d
+docker compose ps
+```
+
+Stop with:
+
+```powershell
+docker compose down
+```
+
+To remove local database state as well:
+
+```powershell
+docker compose down -v
+```
+
+The AAS REST API base URL is `http://localhost:8081`. API documentation is available at `http://localhost:8081/v3/api-docs` and Swagger UI at `http://localhost:8081/swagger-ui/index.html`.

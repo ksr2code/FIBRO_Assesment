@@ -84,16 +84,23 @@ need.
 
 ### 4. Set up the Starter Kit
 
--   [ ] Create `infrastructure/basyx/` if it does not exist.
--   [ ] Add or copy the Starter Kit Docker Compose and configuration
-    files into the project, following its instructions.
--   [ ] Keep the original configuration understandable; avoid
-    unnecessary changes.
--   [ ] Check the configured ports for conflicts with other local
-    services.
--   [ ] Check environment variables and configuration files.
--   [ ] Keep passwords and secrets out of Git.
--   [ ] Document the commands needed to start and stop the environment.
+-   [x] Create `infrastructure/basyx/` if it does not exist: directory was
+    already present and is now populated.
+-   [x] Add or copy the Starter Kit Docker Compose and configuration
+    files into the project, following its instructions: BaSyx Java V2
+    BaSyxMinimal stack with pinned image tags.
+-   [x] Keep the original configuration understandable; avoid
+    unnecessary changes: upstream file layout was simplified only where
+    needed for pinned tags and `.env`-based credentials.
+-   [x] Check the configured ports for conflicts with other local
+    services: 8081, 8082, 8083, 8084, 3000, and 1884 were free.
+-   [x] Check environment variables and configuration files:
+    `docker compose config --quiet` passed.
+-   [x] Keep passwords and secrets out of Git: MongoDB credentials are in
+    gitignored `infrastructure/basyx/.env`; `.env.example` contains only
+    placeholders.
+-   [x] Document the commands needed to start and stop the environment:
+    added to `infrastructure/basyx/README.md`.
 
 **Checkpoint:** The BaSyx configuration is ready to run.
 
