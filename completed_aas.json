@@ -1,0 +1,1048 @@
+{
+  "assetAdministrationShells": [
+    {
+      "idShort": "Fibro_4-815-911-0155",
+      "id": "urn:fibro:aas:4-815-911-0155:0",
+      "assetInformation": {
+        "assetKind": "Instance",
+        "globalAssetId": "urn:fibro:aas:4-815-911-0155:0"
+      },
+      "submodels": [
+        {
+          "type": "ModelReference",
+          "keys": [
+            {
+              "type": "Submodel",
+              "value": "urn:fibro:aas:4-815-911-0155:0/submodels/technical_data/0"
+            }
+          ]
+        }
+      ],
+      "modelType": "AssetAdministrationShell"
+    }
+  ],
+  "submodels": [
+    {
+      "idShort": "TechnicalData",
+      "description": [
+        {
+          "language": "en",
+          "text": "Submodel containing technical data of the asset and associated product classifications"
+        },
+        {
+          "language": "de",
+          "text": "Teilmodell, das die technischen Daten des Assets und die zugehörigen Produktklassifizierungen enthält"
+        }
+      ],
+      "id": "urn:fibro:aas:4-815-911-0155:0/submodels/technical_data/0",
+      "semanticId": {
+        "type": "ExternalReference",
+        "keys": [
+          {
+            "type": "GlobalReference",
+            "value": "0173-1#01-AHX837#002"
+          }
+        ]
+      },
+      "submodelElements": [
+        {
+          "idShort": "TechnicalPropertyAreas",
+          "displayName": [
+            {
+              "language": "en",
+              "text": "Technical property areas"
+            },
+            {
+              "language": "de",
+              "text": "Technische Merkmalsbereiche"
+            }
+          ],
+          "semanticId": {
+            "type": "ExternalReference",
+            "keys": [
+              {
+                "type": "GlobalReference",
+                "value": "0173-1#02-ABK163#002"
+              }
+            ]
+          },
+          "orderRelevant": true,
+          "typeValueListElement": "SubmodelElementCollection",
+          "value": [
+            {
+              "displayName": [
+                {
+                  "language": "de",
+                  "text": "Kenndaten Rundtisch"
+                },
+                {
+                  "language": "en",
+                  "text": "Load Data"
+                }
+              ],
+              "value": [
+                {
+                  "category": "PARAMETER",
+                  "idShort": "division",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Teilung"
+                    },
+                    {
+                      "language": "en",
+                      "text": "division"
+                    }
+                  ],
+                  "valueType": "xs:integer",
+                  "value": "2",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "direction_of_rotation",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Drehrichtung"
+                    },
+                    {
+                      "language": "en",
+                      "text": "direction of rotation"
+                    }
+                  ],
+                  "valueType": "xs:string",
+                  "value": "CW - CCW",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "working_position",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Arbeitslage"
+                    },
+                    {
+                      "language": "en",
+                      "text": "working position"
+                    }
+                  ],
+                  "valueType": "xs:string",
+                  "value": "table top horizontal, turning axis vertical",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "height",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Bauhöhe"
+                    },
+                    {
+                      "language": "en",
+                      "text": "height"
+                    }
+                  ],
+                  "qualifiers": [
+                    {
+                      "semanticId": {
+                        "type": "ExternalReference",
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "0173-1#02-AAW338#003"
+                          }
+                        ]
+                      },
+                      "kind": "ConceptQualifier",
+                      "type": "Unit",
+                      "valueType": "xs:string",
+                      "value": "mm"
+                    }
+                  ],
+                  "valueType": "xs:integer",
+                  "value": "220",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "center_hole",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Mittenbohrung"
+                    },
+                    {
+                      "language": "en",
+                      "text": "center hole"
+                    }
+                  ],
+                  "qualifiers": [
+                    {
+                      "semanticId": {
+                        "type": "ExternalReference",
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "0173-1#02-AAW338#003"
+                          }
+                        ]
+                      },
+                      "kind": "ConceptQualifier",
+                      "type": "Unit",
+                      "valueType": "xs:string",
+                      "value": "mm"
+                    }
+                  ],
+                  "valueType": "xs:integer",
+                  "value": "70",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "weight",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Gewicht ca."
+                    },
+                    {
+                      "language": "en",
+                      "text": "weight"
+                    }
+                  ],
+                  "qualifiers": [
+                    {
+                      "semanticId": {
+                        "type": "ExternalReference",
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "0173-1#02-AAW338#003"
+                          }
+                        ]
+                      },
+                      "kind": "ConceptQualifier",
+                      "type": "Unit",
+                      "valueType": "xs:string",
+                      "value": "kg"
+                    }
+                  ],
+                  "valueType": "xs:integer",
+                  "value": "150",
+                  "modelType": "Property"
+                }
+              ],
+              "modelType": "SubmodelElementCollection"
+            },
+            {
+              "displayName": [
+                {
+                  "language": "de",
+                  "text": "Schaltteller"
+                },
+                {
+                  "language": "en",
+                  "text": "Table top"
+                }
+              ],
+              "value": [
+                {
+                  "category": "PARAMETER",
+                  "idShort": "diameter",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Durchmesser"
+                    },
+                    {
+                      "language": "en",
+                      "text": "diameter"
+                    }
+                  ],
+                  "qualifiers": [
+                    {
+                      "semanticId": {
+                        "type": "ExternalReference",
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "0173-1#02-AAW338#003"
+                          }
+                        ]
+                      },
+                      "kind": "ConceptQualifier",
+                      "type": "Unit",
+                      "valueType": "xs:string",
+                      "value": "mm"
+                    }
+                  ],
+                  "valueType": "xs:integer",
+                  "value": "410",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "boring_pattern",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Bohrbild"
+                    },
+                    {
+                      "language": "en",
+                      "text": "boring pattern"
+                    }
+                  ],
+                  "valueType": "xs:string",
+                  "value": "standard",
+                  "modelType": "Property"
+                }
+              ],
+              "modelType": "SubmodelElementCollection"
+            },
+            {
+              "displayName": [
+                {
+                  "language": "de",
+                  "text": "Genauigkeiten"
+                },
+                {
+                  "language": "en",
+                  "text": "Accuracies"
+                }
+              ],
+              "value": [
+                {
+                  "category": "PARAMETER",
+                  "idShort": "runout_of_centre_bore",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Rundlauf der Zentrierbohrung"
+                    },
+                    {
+                      "language": "en",
+                      "text": "runout of centre bore"
+                    }
+                  ],
+                  "qualifiers": [
+                    {
+                      "semanticId": {
+                        "type": "ExternalReference",
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "0173-1#02-AAW338#003"
+                          }
+                        ]
+                      },
+                      "kind": "ConceptQualifier",
+                      "type": "Unit",
+                      "valueType": "xs:string",
+                      "value": "mm"
+                    }
+                  ],
+                  "valueType": "xs:double",
+                  "value": "0.03",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "runout_of_table_top_face",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Planlauf des Schalttellers"
+                    },
+                    {
+                      "language": "en",
+                      "text": "runout of table top face"
+                    }
+                  ],
+                  "qualifiers": [
+                    {
+                      "semanticId": {
+                        "type": "ExternalReference",
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "0173-1#02-AAW338#003"
+                          }
+                        ]
+                      },
+                      "kind": "ConceptQualifier",
+                      "type": "Unit",
+                      "valueType": "xs:string",
+                      "value": "mm"
+                    }
+                  ],
+                  "valueType": "xs:double",
+                  "value": "0.03",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "parallelism_table_top_housing",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Planparallelität Schaltteller zu Gehäuse"
+                    },
+                    {
+                      "language": "en",
+                      "text": "parallelism table top / housing"
+                    }
+                  ],
+                  "qualifiers": [
+                    {
+                      "semanticId": {
+                        "type": "ExternalReference",
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "0173-1#02-AAW338#003"
+                          }
+                        ]
+                      },
+                      "kind": "ConceptQualifier",
+                      "type": "Unit",
+                      "valueType": "xs:string",
+                      "value": "mm"
+                    }
+                  ],
+                  "valueType": "xs:double",
+                  "value": "0.06",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "indexing_accuracy",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Teilgenauigkeit in Winkelsekunden"
+                    },
+                    {
+                      "language": "en",
+                      "text": "indexing accuracy in arc sec"
+                    }
+                  ],
+                  "qualifiers": [
+                    {
+                      "semanticId": {
+                        "type": "ExternalReference",
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "0173-1#02-AAW338#003"
+                          }
+                        ]
+                      },
+                      "kind": "ConceptQualifier",
+                      "type": "Unit",
+                      "valueType": "xs:string",
+                      "value": "arcsec"
+                    }
+                  ],
+                  "valueType": "xs:integer",
+                  "value": "20",
+                  "modelType": "Property"
+                }
+              ],
+              "modelType": "SubmodelElementCollection"
+            },
+            {
+              "displayName": [
+                {
+                  "language": "de",
+                  "text": "Schaltzeit"
+                },
+                {
+                  "language": "en",
+                  "text": "Indexing time"
+                }
+              ],
+              "value": [
+                {
+                  "category": "PARAMETER",
+                  "idShort": "indexing_time_ts",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Schaltzeit ts"
+                    },
+                    {
+                      "language": "en",
+                      "text": "indexing time ts"
+                    }
+                  ],
+                  "qualifiers": [
+                    {
+                      "semanticId": {
+                        "type": "ExternalReference",
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "0173-1#02-AAW338#003"
+                          }
+                        ]
+                      },
+                      "kind": "ConceptQualifier",
+                      "type": "Unit",
+                      "valueType": "xs:string",
+                      "value": "s"
+                    }
+                  ],
+                  "valueType": "xs:double",
+                  "value": "4.08",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "dwell_time_th",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Haltezeit th"
+                    },
+                    {
+                      "language": "en",
+                      "text": "dwell time th"
+                    }
+                  ],
+                  "qualifiers": [
+                    {
+                      "semanticId": {
+                        "type": "ExternalReference",
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "0173-1#02-AAW338#003"
+                          }
+                        ]
+                      },
+                      "kind": "ConceptQualifier",
+                      "type": "Unit",
+                      "valueType": "xs:string",
+                      "value": "s"
+                    }
+                  ],
+                  "valueType": "xs:double",
+                  "value": "0.32",
+                  "modelType": "Property"
+                }
+              ],
+              "modelType": "SubmodelElementCollection"
+            },
+            {
+              "displayName": [
+                {
+                  "language": "de",
+                  "text": "maximal zulässige Belastungsdaten"
+                },
+                {
+                  "language": "en",
+                  "text": "Allowed loading data"
+                }
+              ],
+              "value": [
+                {
+                  "category": "PARAMETER",
+                  "idShort": "rotating_diameter",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "drehender Durchmesser"
+                    },
+                    {
+                      "language": "en",
+                      "text": "rotating diameter"
+                    }
+                  ],
+                  "qualifiers": [
+                    {
+                      "semanticId": {
+                        "type": "ExternalReference",
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "0173-1#02-AAW338#003"
+                          }
+                        ]
+                      },
+                      "kind": "ConceptQualifier",
+                      "type": "Unit",
+                      "valueType": "xs:string",
+                      "value": "mm"
+                    }
+                  ],
+                  "valueType": "xs:integer",
+                  "value": "2000",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "mass_moment_of_inertia",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Massenträgheitsmoment"
+                    },
+                    {
+                      "language": "en",
+                      "text": "mass moment of inertia"
+                    }
+                  ],
+                  "qualifiers": [
+                    {
+                      "semanticId": {
+                        "type": "ExternalReference",
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "0173-1#02-AAW338#003"
+                          }
+                        ]
+                      },
+                      "kind": "ConceptQualifier",
+                      "type": "Unit",
+                      "valueType": "xs:string",
+                      "value": "kgm²"
+                    }
+                  ],
+                  "valueType": "xs:integer",
+                  "value": "260",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "additional_tangential_moment",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "zusätzliches Lastmoment"
+                    },
+                    {
+                      "language": "en",
+                      "text": "additional tangential moment"
+                    }
+                  ],
+                  "qualifiers": [
+                    {
+                      "semanticId": {
+                        "type": "ExternalReference",
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "0173-1#02-AAW338#003"
+                          }
+                        ]
+                      },
+                      "kind": "ConceptQualifier",
+                      "type": "Unit",
+                      "valueType": "xs:string",
+                      "value": "Nm"
+                    }
+                  ],
+                  "valueType": "xs:integer",
+                  "value": "0",
+                  "modelType": "Property"
+                }
+              ],
+              "modelType": "SubmodelElementCollection"
+            },
+            {
+              "displayName": [
+                {
+                  "language": "de",
+                  "text": "Antriebsdaten"
+                },
+                {
+                  "language": "en",
+                  "text": "Drive Data"
+                }
+              ],
+              "value": [
+                {
+                  "category": "PARAMETER",
+                  "idShort": "drive_arrangement",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Antriebsanordnung"
+                    },
+                    {
+                      "language": "en",
+                      "text": "drive arrangement"
+                    }
+                  ],
+                  "valueType": "xs:integer",
+                  "value": "142",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "motor_brand",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Motor Fabrikat"
+                    },
+                    {
+                      "language": "en",
+                      "text": "motor brand"
+                    }
+                  ],
+                  "valueType": "xs:string",
+                  "value": "SEW",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "type_drive_data",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Typ"
+                    },
+                    {
+                      "language": "en",
+                      "text": "type"
+                    }
+                  ],
+                  "valueType": "xs:string",
+                  "value": "SA57DRN80MK6BE1/HR/IS/TF",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "motor_speed",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Drehzahl n1"
+                    },
+                    {
+                      "language": "en",
+                      "text": "motor speed n1"
+                    }
+                  ],
+                  "qualifiers": [
+                    {
+                      "semanticId": {
+                        "type": "ExternalReference",
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "0173-1#02-AAW338#003"
+                          }
+                        ]
+                      },
+                      "kind": "ConceptQualifier",
+                      "type": "Unit",
+                      "valueType": "xs:string",
+                      "value": "min-1"
+                    }
+                  ],
+                  "valueType": "xs:string",
+                  "value": "935",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "design",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Bauform"
+                    },
+                    {
+                      "language": "en",
+                      "text": "design"
+                    }
+                  ],
+                  "valueType": "xs:string",
+                  "value": "M3B-0°",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "voltage_frequency",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Spannung, Frequenz"
+                    },
+                    {
+                      "language": "en",
+                      "text": "voltage, frequency"
+                    }
+                  ],
+                  "valueType": "xs:string",
+                  "value": "230/400 V 50 Hz",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "power",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Leistung"
+                    },
+                    {
+                      "language": "en",
+                      "text": "power"
+                    }
+                  ],
+                  "qualifiers": [
+                    {
+                      "semanticId": {
+                        "type": "ExternalReference",
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "0173-1#02-AAW338#003"
+                          }
+                        ]
+                      },
+                      "kind": "ConceptQualifier",
+                      "type": "Unit",
+                      "valueType": "xs:string",
+                      "value": "kW"
+                    }
+                  ],
+                  "valueType": "xs:double",
+                  "value": "0.37",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "current",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Strom rY"
+                    },
+                    {
+                      "language": "en",
+                      "text": "current rY"
+                    }
+                  ],
+                  "qualifiers": [
+                    {
+                      "semanticId": {
+                        "type": "ExternalReference",
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "0173-1#02-AAW338#003"
+                          }
+                        ]
+                      },
+                      "kind": "ConceptQualifier",
+                      "type": "Unit",
+                      "valueType": "xs:string",
+                      "value": "A"
+                    }
+                  ],
+                  "valueType": "xs:double",
+                  "value": "1.13",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "protection_class",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Wärmeklasse, Schutzart"
+                    },
+                    {
+                      "language": "en",
+                      "text": "protection class"
+                    }
+                  ],
+                  "valueType": "xs:string",
+                  "value": "F / IP54",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "brake_voltage_moment",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Bremse Spannung, Moment"
+                    },
+                    {
+                      "language": "en",
+                      "text": "brake voltage, moment"
+                    }
+                  ],
+                  "valueType": "xs:string",
+                  "value": "400 VAC 5 Nm",
+                  "modelType": "Property"
+                }
+              ],
+              "modelType": "SubmodelElementCollection"
+            },
+            {
+              "displayName": [
+                {
+                  "language": "de",
+                  "text": "Getriebe"
+                },
+                {
+                  "language": "en",
+                  "text": "Gearbox"
+                }
+              ],
+              "value": [
+                {
+                  "category": "PARAMETER",
+                  "idShort": "type_gearbox",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Typ"
+                    },
+                    {
+                      "language": "en",
+                      "text": "type"
+                    }
+                  ],
+                  "valueType": "xs:string",
+                  "value": "worm gear unit",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "gear_reduction",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Getriebeübersetzung"
+                    },
+                    {
+                      "language": "en",
+                      "text": "gear reduction"
+                    }
+                  ],
+                  "valueType": "xs:double",
+                  "value": "69.39",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "speed_n2",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Drehzahl n2"
+                    },
+                    {
+                      "language": "en",
+                      "text": "motor speed n2"
+                    }
+                  ],
+                  "valueType": "xs:integer",
+                  "value": "13",
+                  "modelType": "Property"
+                }
+              ],
+              "modelType": "SubmodelElementCollection"
+            },
+            {
+              "displayName": [
+                {
+                  "language": "de",
+                  "text": "Endschalter"
+                },
+                {
+                  "language": "en",
+                  "text": "Sensors"
+                }
+              ],
+              "value": [
+                {
+                  "category": "PARAMETER",
+                  "idShort": "position_switch",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Schalter \"Motor aus\" und"
+                    },
+                    {
+                      "language": "en",
+                      "text": "switch \"motor off\" and"
+                    }
+                  ],
+                  "valueType": "xs:string",
+                  "value": "BES M12MI-PSC20B-S04G Balluff",
+                  "modelType": "Property"
+                },
+                {
+                  "category": "PARAMETER",
+                  "idShort": "plug",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Stecker"
+                    },
+                    {
+                      "language": "en",
+                      "text": "plug"
+                    }
+                  ],
+                  "valueType": "xs:string",
+                  "value": "without",
+                  "modelType": "Property"
+                }
+              ],
+              "modelType": "SubmodelElementCollection"
+            },
+            {
+              "displayName": [
+                {
+                  "language": "de",
+                  "text": "Zusatzbaugruppen"
+                },
+                {
+                  "language": "en",
+                  "text": "Additional assemblies"
+                }
+              ],
+              "value": [
+                {
+                  "category": "PARAMETER",
+                  "idShort": "centring_ring",
+                  "displayName": [
+                    {
+                      "language": "de",
+                      "text": "Zentrierring"
+                    },
+                    {
+                      "language": "en",
+                      "text": "centering ring"
+                    }
+                  ],
+                  "valueType": "xs:integer",
+                  "value": "170",
+                  "modelType": "Property"
+                }
+              ],
+              "modelType": "SubmodelElementCollection"
+            }
+          ],
+          "modelType": "SubmodelElementList"
+        }
+      ],
+      "modelType": "Submodel"
+    }
+  ],
+  "conceptDescriptions": []
+}
