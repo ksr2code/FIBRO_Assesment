@@ -1,0 +1,16 @@
+BaSyx Phase 2 connectivity check
+Date: 2026-12-18
+Compose project: infrastructure/basyx
+
+AAS Environment base URL: http://localhost:8081
+
+GET http://localhost:8081/v3/api-docs  -> 200 (87142 bytes)
+GET http://localhost:8081/shells       -> 200 {"paging_metadata":{},"result":[]}
+GET http://localhost:8081/submodels    -> 200 {"paging_metadata":{},"result":[]}
+GET http://localhost:3000              -> 200
+
+docker compose ps: all seven containers running; aas-env, registries,
+discovery, mongo, and mqtt reported healthy. Web UI has no healthcheck
+by design and returned HTTP 200.
+
+Recent container logs contained no ERROR, Exception, or FATAL lines.
